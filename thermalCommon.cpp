@@ -310,8 +310,12 @@ int ThermalCommon::initNewThermalZone(struct target_therm_cfg& cfg)
 
 	if (cfg.type == TemperatureType::CPU)
 		initializeCpuSensor(cfg);
-	else
-		initialize_sensor(cfg, 0);
+	else {
+		for (size_t i = 0; i < cfg.sensor_list.size(); i++) {
+			if (initialize_sensor(cfg, i) == 0)
+				break;
+		}
+	}
 
 	return 1;
 }
@@ -329,8 +333,12 @@ int ThermalCommon::initThermalZones(std::vector<struct target_therm_cfg>& cfg)
 	{
 		if (it->type == TemperatureType::CPU)
 			initializeCpuSensor(*it);
-		else
-			initialize_sensor(*it, 0);
+		else {
+			for (size_t i = 0; i < it->sensor_list.size(); i++) {
+				if (initialize_sensor(*it, i) == 0)
+					break;
+			}
+		}
 	}
 
 	return sens.size();

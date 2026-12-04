@@ -1954,7 +1954,7 @@ namespace thermal {
 		},
 		{
 			TemperatureType::SKIN,
-			{ "sys-therm-2" },
+			{ "sys-therm-2", "quiet_therm", "xo-therm" },
 			"skin",
 			{
 			[LIGHT] = 48000,
@@ -1964,6 +1964,17 @@ namespace thermal {
 			[EMERGENCY] = 61000,
 			[SHUTDOWN] = 90000,
 			},
+			true,
+		},
+		{
+			TemperatureType::DISPLAY,
+			{ "display_therm" },
+			"display",
+			{
+			[SEVERE] = 60000,
+			[SHUTDOWN] = 80000,
+			},
+			true,
 			true,
 		},
 	};
